@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arjun Mehta — Engineering Educator, Builder &amp; Mentor</title>
+  <meta name="description" content="Learn full-stack engineering, backend architecture, and practical AI systems through live cohorts, open-source projects, free YouTube deep-dives, and a builder-first developer community.">
+  <meta name="theme-color" content="#0a0c10" id="theme-color-meta">
+
+  <!-- OpenGraph / Social Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Arjun Mehta — Engineering Educator, Builder &amp; Mentor">
+  <meta property="og:description" content="Structured live cohorts, free engineering deep-dives, open-source codebases, and an active developer community focused on shipping real software.">
+  <meta property="og:image" content="assets/portrait.jpg">
+  <meta property="og:url" content="https://arjunbuildscode.example">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Arjun Mehta — Engineering Educator, Builder &amp; Mentor">
+  <meta name="twitter:description" content="Learn full-stack engineering, backend systems, and modern web architecture from first principles.">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Pre-paint theme initialization to prevent flash of wrong theme -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('devcraft-theme');
+        var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.classList.add('js');
+        var meta = document.getElementById('theme-color-meta');
+        if (meta) {
+          meta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#0a0c10');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.classList.add('js');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Arjun Mehta Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="currentColor" fill-opacity="0.1"/>
+            <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.25" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+            <path d="M11 10.5L6.75 16L11 21.5" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 10.5L25.25 16L21 21.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M17.5 9.25L14.5 22.75" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Arjun Mehta</span>
+          <span class="brand-tag font-mono">devcraft.</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#cohorts" class="nav-link">Cohorts</a></li>
+          <li><a href="#youtube" class="nav-link" data-jump-filter="YouTube">YouTube</a></li>
+          <li><a href="#resources" class="nav-link">Resources</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to light mode"
+          aria-pressed="false"
+          title="Toggle color theme"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <a href="#cohorts" class="btn btn-primary btn-sm header-cta">Explore Cohorts</a>
+
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside
+    class="mobile-drawer"
+    id="mobile-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile navigation"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="drawer-header">
+      <span class="brand-text">
+        <span class="brand-name">Arjun Mehta</span>
+        <span class="brand-tag font-mono">devcraft.</span>
+      </span>
+      <button
+        type="button"
+        class="icon-btn"
+        id="drawer-close"
+        aria-label="Close navigation menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav aria-label="Mobile primary navigation">
+      <ul class="drawer-nav-list">
+        <li><a href="#about" class="drawer-link">About</a></li>
+        <li><a href="#cohorts" class="drawer-link">Cohorts</a></li>
+        <li><a href="#youtube" class="drawer-link" data-jump-filter="YouTube">YouTube</a></li>
+        <li><a href="#resources" class="drawer-link">Resources</a></li>
+        <li><a href="#contact" class="drawer-link">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="drawer-footer">
+      <a href="#cohorts" class="btn btn-primary btn-full drawer-link">Explore Cohorts</a>
+      <a href="#contact" class="btn btn-secondary btn-full drawer-link">Join Newsletter</a>
+      <p class="drawer-note font-mono">Next live Q&amp;A · Thu 8:00 PM IST</p>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero section" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow font-mono reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            Open for Spring 2027 Cohort &middot; Educator &middot; Builder
+          </p>
+
+          <h1 class="hero-title reveal">
+            Write production code.<br>
+            <span class="accent-text">Learn by building</span> real systems.
+          </h1>
+
+          <p class="hero-subtitle reveal">
+            No fluff, no tutorial loops. Practical engineering cohorts, deep-dive YouTube series,
+            and open-source projects designed to turn curious coders into confident software engineers.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a href="#cohorts" class="btn btn-primary btn-lg">
+              <span>Explore Cohorts</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#youtube" class="btn btn-secondary btn-lg" data-jump-filter="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"/>
+              </svg>
+              <span>Watch Free Tutorials</span>
+            </a>
+          </div>
+
+          <dl class="hero-stats reveal" aria-label="Creator reach and experience">
+            <div class="stat-item">
+              <dt class="stat-label font-mono">YouTube Community</dt>
+              <dd class="stat-value font-mono">850K+</dd>
+            </div>
+            <div class="stat-item">
+              <dt class="stat-label font-mono">Cohort Alumni</dt>
+              <dd class="stat-value font-mono">42K+</dd>
+            </div>
+            <div class="stat-item">
+              <dt class="stat-label font-mono">Building &amp; Teaching</dt>
+              <dd class="stat-value font-mono">11+ yrs</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-media reveal">
+          <div class="portrait-frame">
+            <img
+              src="assets/portrait.jpg"
+              alt="Portrait of Arjun Mehta, software educator and mentor, in a dark minimalist studio with subtle warm lighting"
+              width="864"
+              height="1152"
+              class="portrait-img"
+              decoding="async"
+              fetchpriority="high"
+            >
+            <div class="portrait-badge font-mono">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Streaming Weekly &middot; Thu 8 PM</span>
+            </div>
+            <div class="portrait-terminal font-mono" aria-hidden="true">
+              <span class="prompt-symbol">$</span>
+              <span>git commit -m "ship real software"</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ecosystem Strip -->
+    <section class="ecosystem" aria-label="Platforms and teaching pillars">
+      <div class="container">
+        <div class="ecosystem-strip reveal">
+          <span class="ecosystem-label font-mono">Ecosystem</span>
+          <ul class="ecosystem-list">
+            <li class="ecosystem-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="4"/>
+                <polygon points="10 9 15 12 10 15 10 9"/>
+              </svg>
+              <span>YouTube Deep-Dives</span>
+            </li>
+            <li class="ecosystem-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              <span>Live Cohorts</span>
+            </li>
+            <li class="ecosystem-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+              <span>Open-Source Repos</span>
+            </li>
+            <li class="ecosystem-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+              </svg>
+              <span>Architecture Notes</span>
+            </li>
+            <li class="ecosystem-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span>Discord Builder Guild</span>
+            </li>
+            <li class="ecosystem-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+              <span>Mentorship Hours</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Cohorts / Courses Section -->
+    <section class="section" id="cohorts" aria-labelledby="cohorts-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker font-mono">// cohorts &amp; tracks</p>
+            <h2 class="section-title" id="cohorts-heading">Featured Cohorts &amp; Courses</h2>
+            <p class="section-desc">
+              Hands-on learning tracks designed with live code reviews, real deployment pipelines, and structured accountability.
+            </p>
+          </div>
+
+          <div class="pill-group" role="group" aria-label="Filter cohorts by format" id="cohort-filters">
+            <button type="button" class="filter-pill is-active" data-cohort-filter="All" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-cohort-filter="Live Cohort" aria-pressed="false">Live Cohort</button>
+            <button type="button" class="filter-pill" data-cohort-filter="Self-Paced" aria-pressed="false">Self-Paced</button>
+            <button type="button" class="filter-pill" data-cohort-filter="Free Track" aria-pressed="false">Free Track</button>
+          </div>
+        </div>
+
+        <div class="cohort-grid" id="cohort-grid" aria-live="polite">
+          <!-- Populated by script.js -->
+        </div>
+        <noscript>
+          <p class="noscript-note">Enable JavaScript to browse interactive cohort filters and syllabus previews.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- Resources & Community Hub Section -->
+    <section class="section section-alt" id="resources" aria-labelledby="resources-heading">
+      <div class="container">
+        <!-- YouTube anchor target -->
+        <div id="youtube" class="anchor-offset" aria-hidden="true"></div>
+
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker font-mono">// community &amp; library</p>
+            <h2 class="section-title" id="resources-heading">Resources &amp; Community Hub</h2>
+            <p class="section-desc">
+              Free engineering playlists, concise study notes, production starter repositories, and live community spaces.
+            </p>
+          </div>
+        </div>
+
+        <!-- Filter toolbar + instant search -->
+        <div class="resource-toolbar reveal">
+          <div class="pill-group" role="tablist" aria-label="Filter resources by category" id="resource-filters">
+            <button type="button" role="tab" class="filter-pill is-active" data-resource-filter="All" aria-selected="true">All</button>
+            <button type="button" role="tab" class="filter-pill" data-resource-filter="YouTube" aria-selected="false">YouTube</button>
+            <button type="button" role="tab" class="filter-pill" data-resource-filter="Notes" aria-selected="false">Notes</button>
+            <button type="button" role="tab" class="filter-pill" data-resource-filter="GitHub" aria-selected="false">GitHub</button>
+            <button type="button" role="tab" class="filter-pill" data-resource-filter="Discord" aria-selected="false">Discord</button>
+          </div>
+
+          <div class="search-field">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              type="search"
+              id="resource-search"
+              class="search-input"
+              placeholder="Search playlists, notes, repos..."
+              aria-label="Search resources"
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <p class="results-meta font-mono" id="resource-count" aria-live="polite"></p>
+
+        <div class="resource-grid" id="resource-grid" aria-live="polite">
+          <!-- Populated by script.js -->
+        </div>
+
+        <div class="empty-state" id="resource-empty" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3M8 11h6"/>
+            </svg>
+          </div>
+          <h3 class="empty-title">No matching resources found</h3>
+          <p class="empty-desc">Try another keyword or reset your filters to view the full library.</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-resources">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Philosophy Section -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-narrative reveal">
+            <p class="section-kicker font-mono">// about &amp; philosophy</p>
+            <h2 class="section-title" id="about-heading">Teach the craft, not just the syntax.</h2>
+            <p class="about-lead">
+              After a decade of shipping backend services, developer tools, and SaaS products,
+              I started creating honest engineering walkthroughs for learners tired of rushed crash courses.
+            </p>
+            <p class="about-body">
+              Every cohort and video emphasizes reading documentation, debugging thoughtfully,
+              designing resilient systems, and publishing code in public. My goal is simple: help
+              you build the technical taste and problem-solving confidence that lasts well beyond any single framework.
+            </p>
+
+            <div class="about-proof">
+              <div class="proof-chip">
+                <span class="proof-value font-mono">120+</span>
+                <span class="proof-label">Open-source repos</span>
+              </div>
+              <div class="proof-chip">
+                <span class="proof-value font-mono">48</span>
+                <span class="proof-label">Conference talks</span>
+              </div>
+              <div class="proof-chip">
+                <span class="proof-value font-mono">4.9/5</span>
+                <span class="proof-label">Alumni rating</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="philosophy-grid">
+            <article class="bento-card reveal">
+              <span class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                  <path d="m2 17 10 5 10-5"/>
+                  <path d="m2 12 10 5 10-5"/>
+                </svg>
+              </span>
+              <h3 class="bento-title">First-Principles Depth</h3>
+              <p class="bento-desc">
+                Understand how HTTP, memory, event loops, databases, and queues work under the hood before reaching for abstractions.
+              </p>
+            </article>
+
+            <article class="bento-card reveal">
+              <span class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5"/>
+                  <line x1="12" y1="19" x2="20" y2="19"/>
+                </svg>
+              </span>
+              <h3 class="bento-title">Build-in-Public Habit</h3>
+              <p class="bento-desc">
+                Every week ends with a deployed project, pull request, or technical write-up you can proudly link in your portfolio.
+              </p>
+            </article>
+
+            <article class="bento-card bento-wide reveal">
+              <div class="bento-wide-copy">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="m22 11-3 3-1.5-1.5"/>
+                  </svg>
+                </span>
+                <h3 class="bento-title">Mentorship &amp; Honest Code Reviews</h3>
+                <p class="bento-desc">
+                  Direct feedback on architecture trade-offs, folder structure, testing strategies, and interview storytelling during live office hours.
+                </p>
+              </div>
+              <div class="code-preview font-mono" aria-hidden="true">
+                <div class="code-bar">
+                  <span class="code-dot"></span>
+                  <span class="code-dot"></span>
+                  <span class="code-dot"></span>
+                  <span class="code-file">ethos.ts</span>
+                </div>
+<pre><code><span class="tk-kw">export const</span> playbook = {
+  readDocs: <span class="tk-val">true</span>,
+  shipWeekly: <span class="tk-val">true</span>,
+  debugCalmly: <span class="tk-str">'always'</span>,
+};</code></pre>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Compact Tech-Stack Strip -->
+        <div class="stack-strip reveal" aria-label="Core engineering stack">
+          <span class="stack-label font-mono">Core Stack</span>
+          <ul class="stack-list font-mono">
+            <li>TypeScript</li>
+            <li>JavaScript (ES6+)</li>
+            <li>Node.js</li>
+            <li>HTML5 / CSS3</li>
+            <li>Python</li>
+            <li>PostgreSQL</li>
+            <li>Redis</li>
+            <li>Docker</li>
+            <li>Linux &amp; Git</li>
+            <li>AI Workflows</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="section section-alt" id="contact" aria-labelledby="newsletter-heading">
+      <div class="container">
+        <div class="newsletter-card reveal">
+          <div class="newsletter-copy">
+            <p class="section-kicker font-mono">// weekly dispatch</p>
+            <h2 class="newsletter-title" id="newsletter-heading">Get one honest engineering note every Sunday.</h2>
+            <p class="newsletter-desc">
+              Practical architecture breakdowns, curated open-source picks, new video drops, and early cohort invites.
+              Read by <strong>64,000+</strong> developers worldwide.
+            </p>
+            <ul class="newsletter-perks font-mono">
+              <li>Zero fluff or spam</li>
+              <li>5-minute read</li>
+              <li>Unsubscribe anytime</li>
+            </ul>
+          </div>
+
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <label for="newsletter-email" class="form-label">Email address</label>
+            <div class="form-row">
+              <input
+                type="email"
+                id="newsletter-email"
+                name="email"
+                class="form-input"
+                placeholder="you@domain.com"
+                autocomplete="email"
+                required
+                aria-describedby="newsletter-feedback newsletter-privacy"
+              >
+              <button type="submit" class="btn btn-primary" id="newsletter-submit">Subscribe</button>
+            </div>
+            <p class="form-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+            <p class="form-privacy" id="newsletter-privacy">
+              Respecting your inbox. Demo form validates client-side only — no external data is transmitted.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Syllabus / Cohort Detail Modal -->
+  <dialog class="modal" id="cohort-modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker font-mono" id="modal-format"></p>
+          <h2 class="modal-title" id="modal-title"></h2>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Close syllabus dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="modal-summary" id="modal-summary"></p>
+
+      <div class="modal-meta font-mono" id="modal-meta"></div>
+
+      <h3 class="modal-subhead">What you will build &amp; learn</h3>
+      <ul class="modal-syllabus" id="modal-syllabus"></ul>
+
+      <div class="modal-footer">
+        <span class="modal-price font-mono" id="modal-price"></span>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="modal-dismiss">Close</button>
+          <a href="#contact" class="btn btn-primary" id="modal-cta">Reserve / Get Notified</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand" aria-label="Back to top">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="8" fill="currentColor" fill-opacity="0.1"/>
+                <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.25" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+                <path d="M11 10.5L6.75 16L11 21.5" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21 10.5L25.25 16L21 21.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M17.5 9.25L14.5 22.75" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Arjun Mehta</span>
+              <span class="brand-tag font-mono">devcraft.</span>
+            </span>
+          </a>
+          <p class="footer-summary">
+            Independent developer educator helping builders master web systems, backend architecture, and practical AI engineering through projects.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading font-mono">Learn</h3>
+          <ul class="footer-links">
+            <li><a href="#cohorts">Live Cohorts</a></li>
+            <li><a href="#youtube" data-jump-filter="YouTube">YouTube Series</a></li>
+            <li><a href="#resources" data-jump-filter="Notes">Engineering Notes</a></li>
+            <li><a href="#resources" data-jump-filter="GitHub">Open-Source Repos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading font-mono">Community</h3>
+          <ul class="footer-links">
+            <li><a href="#resources" data-jump-filter="Discord">Discord Builder Guild</a></li>
+            <li><a href="#about">Teaching Philosophy</a></li>
+            <li><a href="#contact">Sunday Newsletter</a></li>
+            <li><a href="#top">Back to Top</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading font-mono">Connect</h3>
+          <div class="social-row" aria-label="Social links">
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/>
+                <path d="m10 15 5-3-5-3v6Z"/>
+              </svg>
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                <path d="M9 18c-4.51 2-5-2-7-2"/>
+              </svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="X (Twitter)">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4l11.733 16h4.267l-11.733-16z"/>
+                <path d="M4 20l6.768-6.768M20 4l-6.768 6.768"/>
+              </svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect width="4" height="12" x="2" y="9"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+          </div>
+          <p class="footer-email font-mono">hello@arjunbuildscode.example</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; <span id="current-year">2026</span> Arjun Mehta &middot; DevCraft Hub. All rights reserved.</p>
+        <p class="disclaimer">Original developer-educator template with placeholder brand copy and metrics. No third-party trademarks implied.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
